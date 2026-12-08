@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+index/
+rawdata/
+*.pkl
+*.faiss
+*.zip
+*.log
+*.pdf
+.pytest_cache/
+.vscode/
+.DS_Store

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="684" viewBox="0 0 860 684" role="img" aria-labelledby="title desc"><title id="title">How a handbook question becomes a LINE reply</title><desc id="desc">Offline indexing creates a local FAISS index. At runtime LINE sends signed events through ngrok. FastAPI retrieves passages with Voyage and FAISS, generates an answer with OpenAI, then calls the LINE Reply API.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#527066"/></marker></defs><rect width="860" height="684" rx="14" fill="#f7faf8"/><g font-family="Arial, Helvetica, sans-serif" fill="#17382e">
+<text x="32" y="49" fill="#17382e" font-size="30" font-weight="700">LINE handbook assistant</text>
+<text x="32" y="80" fill="#17382e" font-size="17" font-weight="400">English PDF  /  Traditional Chinese questions and replies</text>
+<text x="32" y="131" fill="#17382e" font-size="22" font-weight="700">Build the index</text>
+<rect x="32" y="151" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="46" y="177" fill="#17382e" font-size="18" font-weight="700">Handbook PDF</text>
+<text x="46" y="200" fill="#466457" font-size="15" font-weight="400">Split text by PDF page</text>
+<rect x="316" y="151" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="330" y="177" fill="#17382e" font-size="18" font-weight="700">Voyage AI</text>
+<text x="330" y="200" fill="#466457" font-size="15" font-weight="400">Embed passages in batches</text>
+<rect x="600" y="151" width="228" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="614" y="177" fill="#17382e" font-size="18" font-weight="700">Local FAISS index</text>
+<text x="614" y="200" fill="#466457" font-size="15" font-weight="400">Keep text and page IDs</text>
+<path d="M258 183 H310" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M542 183 H594" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="32" y="272" fill="#17382e" font-size="22" font-weight="700">Answer a question</text>
+<rect x="32" y="296" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="46" y="322" fill="#17382e" font-size="18" font-weight="700">LINE Platform</text>
+<text x="46" y="345" fill="#466457" font-size="15" font-weight="400">Text message from user</text>
+<rect x="316" y="296" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="330" y="322" fill="#17382e" font-size="18" font-weight="700">ngrok tunnel</text>
+<text x="330" y="345" fill="#466457" font-size="15" font-weight="400">Forward HTTPS event</text>
+<rect x="600" y="296" width="228" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="614" y="322" fill="#17382e" font-size="18" font-weight="700">FastAPI webhook</text>
+<text x="614" y="345" fill="#466457" font-size="15" font-weight="400">Verify LINE signature</text>
+<path d="M258 328 H310" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M542 328 H594" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M714 360 V384 H130 V403" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="32" y="410" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="46" y="436" fill="#17382e" font-size="18" font-weight="700">Voyage AI</text>
+<text x="46" y="459" fill="#466457" font-size="15" font-weight="400">Embed the question</text>
+<rect x="316" y="410" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="330" y="436" fill="#17382e" font-size="18" font-weight="700">FAISS retrieval</text>
+<text x="330" y="459" fill="#466457" font-size="15" font-weight="400">Select up to four passages</text>
+<rect x="600" y="410" width="228" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="614" y="436" fill="#17382e" font-size="18" font-weight="700">OpenAI</text>
+<text x="614" y="459" fill="#466457" font-size="15" font-weight="400">Answer from passage text</text>
+<path d="M258 442 H310" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M542 442 H594" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M714 474 V500 H130 V518" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="32" y="525" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="46" y="551" fill="#17382e" font-size="18" font-weight="700">Format reply</text>
+<text x="46" y="574" fill="#466457" font-size="15" font-weight="400">Append retrieved pages</text>
+<rect x="316" y="525" width="226" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="330" y="551" fill="#17382e" font-size="18" font-weight="700">LINE Reply API</text>
+<text x="330" y="574" fill="#466457" font-size="15" font-weight="400">Send text with reply token</text>
+<rect x="600" y="525" width="228" height="64" rx="9" fill="white" stroke="#a1b7ac"/>
+<text x="614" y="551" fill="#17382e" font-size="18" font-weight="700">LINE user</text>
+<text x="614" y="574" fill="#466457" font-size="15" font-weight="400">Read answer on phone</text>
+<path d="M258 557 H310" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M542 557 H594" fill="none" stroke="#527066" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="32" y="641" fill="#17382e" font-size="17" font-weight="400">The CLI enters at question embedding and prints the same formatted answer.</text>
+</g></svg>
